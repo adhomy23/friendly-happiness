@@ -12,29 +12,31 @@ def divide(x, y):
         raise ValueError("Cannot divide by zero.")
     return x / y
 
-print("Simple Calculator")
-print("1. Add")
-print("2. Subtract")
-print("3. Multiply")
-print("4. Divide")
+def main():
+    print("Simple Calculator")
+    print("1. Add")
+    print("2. Subtract")
+    print("3. Multiply")
+    print("4. Divide")
 
-choice = input("Enter choice (1/2/3/4): ")
+    choice = input("Enter choice (1/2/3/4): ")
+    operations = {"1": ("+", add), "2": ("-", subtract),
+                  "3": ("*", multiply), "4": ("/", divide)}
+    if choice not in operations:
+        print("Invalid choice.")
+        return
 
-num1 = float(input("Enter 1st number: "))
-num2 = float(input("Enter 2nd number: "))
+    try:
+        num1 = float(input("Enter 1st number: "))
+        num2 = float(input("Enter 2nd number: "))
+        symbol, operation = operations[choice]
+        result = operation(num1, num2)
+    except ValueError as error:
+        print(f"Error: {error}")
+        return
 
-if choice == '1':
-    print(f"Result: {num1} + {num2} = {add(num1, num2)}")
-elif choice == '2':
-    print(f"Result: {num1} - {num2} = {subtract(num1, num2)}")
-elif choice == '3':
-    print(f"Result: {num1} * {num2} = {multiply(num1, num2)}")
-elif choice == '4':
-    if num2 != 0:
-        print(f"Result: {num1} / {num2} = {divide(num1, num2)}")
-    else:
-        print("Error: Division by zero is not allowed.")
+    print(f"Result: {num1} {symbol} {num2} = {result}")
 
 
-else:
-    print("Invalid input")
+if __name__ == "__main__":
+    main()
