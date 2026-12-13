@@ -17,7 +17,7 @@ jobs:
           python-version: "3.x"
       - run: python -m unittest -v
 
-  lint:
+  test2:
     needs: test
     runs-on: ubuntu-latest
     steps:
