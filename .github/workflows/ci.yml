@@ -4,6 +4,8 @@ run-name: Unit Tests
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
   test:
@@ -14,3 +16,13 @@ jobs:
         with:
           python-version: "3.x"
       - run: python -m unittest -v
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - run: pip install flake8
+      - run: flake8 . --select=E9,F63,F7,F82 --show-source
